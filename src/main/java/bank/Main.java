@@ -12,11 +12,12 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         Database.init();
-        SampleData.load(); 
+        SampleData.load();
 
         Parent root = FXMLLoader.load(getClass().getResource("/bank/view/Login.fxml"));
         primaryStage.setTitle("Banking System");
-        primaryStage.setScene(new Scene(root, 380, 300));
+        primaryStage.setScene(new Scene(root));   // uses the size set in the FXML file
+        primaryStage.setMaximized(true);          // opens the window big; delete this line if you don't want it
         primaryStage.show();
     }
 
